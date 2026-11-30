@@ -22,7 +22,11 @@ for locale, lang in LOCALES.items():
     assert p.lang == lang and p.canonical == url and p.main and p.items == 6
     assert len(p.alts) == 6 and p.alts[lang] == url
     assert BASE + prefix + "/apps/app-experiment-planner.html" in p.links
-    assert BASE + ("/discovery/" if locale == "en" else prefix + "/discovery/") in p.links
+    if locale == "en":
+        assert p.links.count(BASE + "/en/discovery/#dq") == 2
+        assert BASE + "/discovery/" not in p.links
+    else:
+        assert BASE + prefix + "/discovery/" in p.links
     assert "site-survey-translations-2026-10-08" in text
     assert "<script" not in text and "<form" not in text
     assert "commercial@ziontechgroup.com" in text and "assets/css/discovery.css" in text
